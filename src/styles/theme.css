@@ -176,7 +176,7 @@ img, video, canvas {
 .container {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
   width: 100%;
 }
 
@@ -817,7 +817,7 @@ img, video, canvas {
    TOOL WORKSPACE LAYOUT
    ========================================================================== */
 .tool-page {
-  padding: 1.75rem 0 4rem;
+  padding-block: 1.75rem 4rem;
 }
 
 .tool-breadcrumb {
@@ -919,6 +919,16 @@ img, video, canvas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+}
+
+.hero-grid > *,
+.panel-grid-2 > *,
+.panel-grid-3 > *,
+.video-studio-grid > *,
+.invoice-studio-grid > *,
+.matrix-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .panel-box {
@@ -1071,6 +1081,7 @@ img, video, canvas {
 
 .sxi-table-wrap {
   overflow-x: auto;
+  max-width: 100%;
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
@@ -1630,7 +1641,7 @@ body.light-mode .sxi-lang-select option {
     gap: 0.35rem;
   }
   .tool-page {
-    padding: 1.15rem 0 3rem;
+    padding-block: 1.15rem 3rem;
   }
   .catalog-section {
     padding: 1.5rem 0 3rem;
@@ -1641,8 +1652,11 @@ body.light-mode .sxi-lang-select option {
 }
 
 @media (max-width: 640px) {
+  :root {
+    --gutter: 1rem;
+  }
   .sxi-header-inner {
-    padding-inline: 0.65rem !important;
+    padding-inline: max(0.95rem, env(safe-area-inset-left, 0px)) max(0.95rem, env(safe-area-inset-right, 0px)) !important;
     gap: 0.45rem;
   }
   .sxi-brand {
@@ -1668,9 +1682,23 @@ body.light-mode .sxi-lang-select option {
   }
   .sxi-lang-select {
     height: 34px;
-    max-width: 108px;
+    max-width: 96px;
     font-size: 0.72rem;
     padding: 0 0.35rem;
+  }
+  .btn {
+    white-space: normal;
+    text-align: center;
+    height: auto;
+    min-height: 36px;
+    padding: 0.42rem 0.8rem;
+  }
+  .btn-sm {
+    min-height: 30px;
+    padding: 0.3rem 0.62rem;
+  }
+  .sxi-select {
+    max-width: 100%;
   }
   .page-search-wrap {
     flex: 1 1 100%;
@@ -1800,12 +1828,12 @@ body.light-mode .sxi-lang-select option {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .sxi-lang-globe {
     display: none;
   }
   .sxi-lang-select {
-    max-width: 92px;
+    max-width: 86px;
   }
   .stat-strip {
     grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
